@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion TikTok – Condensés Bot</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}button{margin-top:12px;padding:10px 20px;font-size:16px;cursor:pointer}</style>
+</head><body>
+<h1>Connecter le compte TikTok du bot</h1>
+<p>Colle la <b>Client key</b> de ton app TikTok (portail développeur → ton app → « App details »). Ce n'est pas un secret, mais ne colle surtout pas le <i>Client secret</i> ici.</p>
+<input id="key" placeholder="Client key" autocomplete="off">
+<button id="go">Se connecter avec TikTok</button>
+<script>
+document.getElementById('go').onclick = () => {
+  const key = document.getElementById('key').value.trim();
+  if (!key) return alert('Colle la Client key');
+  const state = crypto.randomUUID();
+  localStorage.setItem('tiktok_state', state);
+  const p = new URLSearchParams({client_key: key, scope: 'user.info.basic,video.publish,video.upload',
+    response_type: 'code', redirect_uri: 'https://bryanp56800-cyber.github.io/callback', state});
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p.toString();
+};
+</script>
+</body></html>
