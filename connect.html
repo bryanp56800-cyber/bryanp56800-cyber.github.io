@@ -9,7 +9,7 @@
 <button id="go">Se connecter avec TikTok</button>
 <script>
 document.getElementById('go').onclick = () => {
-  const key = document.getElementById('key').value.trim();
+  const key = document.getElementById('key').value.replace(/[\s"'`]/g, '');
   if (!key) return alert('Colle la Client key');
   const state = crypto.randomUUID();
   localStorage.setItem('tiktok_state', state);
